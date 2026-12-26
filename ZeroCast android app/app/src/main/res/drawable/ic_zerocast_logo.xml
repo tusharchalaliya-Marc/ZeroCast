@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="360"
+    android:viewportHeight="360">
+    <!-- Bold vertical stadium "0" with clean 45-degree butt-cut break -->
+    <path
+        android:fillColor="#F5F5F7"
+        android:pathData="M192.2,109.8 A84,84 0 0,0 62,180 L62,250 A84,84 0 0,0 230,250 L230,180 A84,84 0 0,0 218.1,136.9 L189.6,165.4 A46,46 0 0,1 192,180 L192,250 A46,46 0 0,1 100,250 L100,180 A46,46 0 0,1 164.2,137.8 Z" />
+    <!-- 3 concentric thinner cast waves with rounded caps -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M194,85 A46,46 0 0,1 240,131 M194,57.5 A73.5,73.5 0 0,1 267.5,131 M194,30.5 A100.5,100.5 0 0,1 294.5,131"
+        android:strokeColor="#F5F5F7"
+        android:strokeLineCap="round"
+        android:strokeWidth="10" />
+</vector>
