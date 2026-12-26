@@ -3,9 +3,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarcMirror.Desktop", "MarcMirror.Desktop\MarcMirror.Desktop.csproj", "{72E4F49B-8036-4AD6-BC37-47249EB8B147}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZeroCast.Desktop", "ZeroCast.Desktop\ZeroCast.Desktop.csproj", "{72E4F49B-8036-4AD6-BC37-47249EB8B147}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarcMirror.Tests", "MarcMirror.Tests\MarcMirror.Tests.csproj", "{03A48C6F-5085-4814-886A-760613291ED8}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZeroCast.Tests", "ZeroCast.Tests\ZeroCast.Tests.csproj", "{03A48C6F-5085-4814-886A-760613291ED8}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

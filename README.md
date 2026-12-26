@@ -7,7 +7,7 @@
 ## Project Structure
 
 ```text
-MarcMirror.Desktop/
+ZeroCast.Desktop/
 ├── App.xaml / App.xaml.cs
 ├── MainWindow.xaml / MainWindow.xaml.cs
 ├── Audio/                # NAudio low-latency live PCM audio player
@@ -23,7 +23,7 @@ MarcMirror.Desktop/
     ├── Icons/            # ZeroCast logo & app icon
     └── Styles/           # Liquid Glass styles & typography
 
-MarcMirror.Tests/         # xUnit unit & loopback TCP integration tests
+ZeroCast.Tests/         # xUnit unit & loopback TCP integration tests
 docs/ANDROID_INTEGRATION.md
 ```
 
@@ -43,7 +43,7 @@ dotnet build
 dotnet test
 
 # Launch ZeroCast
-dotnet run --project MarcMirror.Desktop
+dotnet run --project ZeroCast.Desktop
 ```
 
 ## Configuration & Logs

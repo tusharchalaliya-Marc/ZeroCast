@@ -15,7 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\MarcMirror.Desktop\MarcMirror.Desktop.csproj" />
+    <ProjectReference Include="..\ZeroCast.Desktop\ZeroCast.Desktop.csproj" />
   </ItemGroup>
 
 </Project>
