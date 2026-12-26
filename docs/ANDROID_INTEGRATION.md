@@ -1,6 +1,6 @@
-# MARC MIRROR — Future Android Kotlin Integration Guide
+# ZeroCast — Android Kotlin Integration Guide
 
-This document defines the exact wire protocol and integration sequence for the future **Android Kotlin** client application (`MediaProjection` + `MediaCodec`) to connect to **MARC MIRROR Desktop** without requiring ADB or USB debugging.
+This document defines the exact wire protocol and integration sequence for the future **Android Kotlin** client application (`MediaProjection` + `MediaCodec`) to connect to **ZeroCast Desktop** without requiring ADB or USB debugging.
 
 ---
 
@@ -15,7 +15,7 @@ Android MediaProjection
   → IVideoRenderer (Direct3D / D3DImage WPF surface)
 ```
 
-> **Security Model:** MARC MIRROR is strictly **view-only**. The protocol defines no input, touch, mouse, or keyboard injection message types.
+> **Security Model:** ZeroCast is strictly **view-only**. The protocol defines no input, touch, mouse, or keyboard injection message types.
 
 ---
 
@@ -34,7 +34,7 @@ Every TCP message is strictly length-prefixed so packet fragmentation never corr
 
 | Offset | Size | Field | Value / Description |
 |---:|---:|---|---|
-| `0..1` | 2 bytes | Magic | `0x4D 0x4D` (`"MM"`) |
+| `0..1` | 2 bytes | Magic | `0x4D 0x4D` (protocol v1 identifier) |
 | `2` | 1 byte | Protocol Version | `1` |
 | `3` | 1 byte | Message Type | See `MessageType` table below |
 | `4..7` | 4 bytes | Session ID | `uint32` assigned by host in `HandshakeResponse` |
@@ -82,7 +82,7 @@ import java.io.OutputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
-object MarcMirrorProtocol {
+object ZeroCastProtocol {
     const val MAGIC_0: Byte = 0x4D // 'M'
     const val MAGIC_1: Byte = 0x4D // 'M'
     const val VERSION: Byte = 1

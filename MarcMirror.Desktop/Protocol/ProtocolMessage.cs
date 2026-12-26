@@ -1,7 +1,7 @@
 namespace MarcMirror.Desktop.Protocol;
 
 /// <summary>
-/// Represents a single framed message in the MARC MIRROR binary protocol.
+/// Represents a single framed message in the ZeroCast binary protocol.
 ///
 /// Header layout (16 bytes, big-endian / network byte order):
 ///   Offset 0..1   Magic bytes ('M', 'M' = 0x4D, 0x4D)

@@ -22,7 +22,7 @@ public sealed record LogEntry(
 
 /// <summary>
 /// Thread-safe logging service writing to an in-memory ring buffer (for UI inspection)
-/// and a rolling daily log file under %LOCALAPPDATA%\MarcMirror\logs.
+/// and a rolling daily log file under %LOCALAPPDATA%\ZeroCast\logs.
 /// </summary>
 public sealed class LoggingService : IDisposable
 {
@@ -40,7 +40,7 @@ public sealed class LoggingService : IDisposable
     {
         _logDirectory = customLogDirectory ?? Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "MarcMirror",
+            "ZeroCast",
             "logs");
 
         try
@@ -82,7 +82,7 @@ public sealed class LoggingService : IDisposable
     {
         try
         {
-            var fileName = $"marcmirror-{entry.Timestamp:yyyy-MM-dd}.log";
+            var fileName = $"zerocast-{entry.Timestamp:yyyy-MM-dd}.log";
             var fullPath = Path.Combine(_logDirectory, fileName);
             lock (_fileLock)
             {

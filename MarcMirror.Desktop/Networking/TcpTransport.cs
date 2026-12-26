@@ -8,7 +8,7 @@ using MarcMirror.Desktop.Services;
 namespace MarcMirror.Desktop.Networking;
 
 /// <summary>
-/// Asynchronous TCP receiver implementing the MARC MIRROR framed binary protocol.
+/// Asynchronous TCP receiver implementing the ZeroCast framed binary protocol.
 /// Designed for wired USB tethering / local LAN connections without requiring ADB.
 /// Only one active mirroring session is accepted at a time; concurrent attempts
 /// are cleanly rejected to prevent session hijacking.

@@ -1,7 +1,7 @@
 namespace MarcMirror.Desktop.Protocol;
 
 /// <summary>
-/// Wire-level message types for the MARC MIRROR framed binary protocol (v1).
+/// Wire-level message types for the ZeroCast framed binary protocol (v1).
 /// Values are intentionally spaced by category for future expansion.
 /// </summary>
 public enum MessageType : byte

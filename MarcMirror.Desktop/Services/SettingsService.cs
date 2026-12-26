@@ -6,7 +6,7 @@ using MarcMirror.Desktop.Configuration;
 namespace MarcMirror.Desktop.Services;
 
 /// <summary>
-/// Persists and loads <see cref="AppSettings"/> as JSON in %LOCALAPPDATA%\MarcMirror\settings.json.
+/// Persists and loads <see cref="AppSettings"/> as JSON in %LOCALAPPDATA%\ZeroCast\settings.json.
 /// Handles missing, unreadable, or corrupted JSON files safely by backing up the corrupt file
 /// and restoring sanitized defaults.
 /// </summary>
@@ -30,7 +30,7 @@ public sealed class SettingsService
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
         _settingsPath = customSettingsPath ?? Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "MarcMirror",
+            "ZeroCast",
             "settings.json");
     }
 
