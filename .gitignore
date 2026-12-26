@@ -1,0 +1,16 @@
+# .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+*.log
+TestResults/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Optional local reference screenshots
+ui pics/

@@ -1,0 +1,386 @@
+<UserControl x:Class="MarcMirror.Desktop.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="30,26,30,24" MaxWidth="1040">
+
+            <!-- Header -->
+            <TextBlock Text="Dashboard" FontSize="26" FontWeight="SemiBold"
+                       Foreground="{StaticResource BrushTextPrimary}" />
+            <TextBlock Text="Connect a phone and view its screen on this PC."
+                       FontSize="13.5" Foreground="{StaticResource BrushTextMuted}"
+                       Margin="0,4,0,20" />
+
+            <!-- Connection Method Segmented Bar -->
+            <DockPanel Margin="0,0,0,20" LastChildFill="False">
+                <Border DockPanel.Dock="Left"
+                        Background="#10FFFFFF"
+                        BorderBrush="{StaticResource BrushGlassBorder}"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="4">
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton Style="{StaticResource ModeToggle}"
+                                     GroupName="DashboardMode"
+                                     IsChecked="{Binding IsUsbModeSelected}"
+                                     Content="Wired (USB)" />
+                        <RadioButton Style="{StaticResource ModeToggle}"
+                                     GroupName="DashboardMode"
+                                     IsChecked="{Binding IsWifiModeSelected}"
+                                     Content="Wireless (Wi-Fi)" />
+                    </StackPanel>
+                </Border>
+                <TextBlock DockPanel.Dock="Right" Text="Connection method"
+                           FontSize="12" Foreground="{StaticResource BrushTextMuted}"
+                           VerticalAlignment="Center" />
+            </DockPanel>
+
+            <!-- Incoming Pairing Request Dialog Card -->
+            <Border Style="{StaticResource CardBorder}"
+                    BorderBrush="#55D0A04B"
+                    Background="#1CD0A04B"
+                    Margin="0,0,0,16"
+                    Visibility="{Binding IsAwaitingConfirmation, Converter={StaticResource BoolToVis}}">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Style="{StaticResource BtnSecondary}" Content="Reject"
+                                Command="{Binding RejectPairingCommand}" Margin="0,0,8,0" />
+                        <Button Style="{StaticResource BtnPrimary}" Content="Trust Device"
+                                Command="{Binding ConfirmPairingCommand}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="38" Height="38" CornerRadius="9"
+                                Background="#1CFFFFFF" BorderBrush="#2CFFFFFF" BorderThickness="1"
+                                Margin="0,0,14,0">
+                            <Path Data="{StaticResource IconShield}" Stroke="{StaticResource BrushWarning}"
+                                  StrokeThickness="1.5" Width="18" Height="18" Stretch="Uniform"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Confirm Device" FontSize="14.5" FontWeight="SemiBold"
+                                       Foreground="{StaticResource BrushTextPrimary}" />
+                            <TextBlock Text="{Binding PendingDeviceLabel, StringFormat='{}{0} wants to mirror its screen. Only trust this device if you recognize it.'}"
+                                       FontSize="12.5" Foreground="{StaticResource BrushTextSecondary}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Two-Column Row: Device + Mirror window -->
+            <Grid Margin="0,0,0,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- LEFT: Device Card -->
+                <Border Grid.Column="0" Style="{StaticResource CardBorder}" Padding="20">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <DockPanel Grid.Row="0" Margin="0,0,0,20" LastChildFill="False">
+                            <TextBlock Text="Device" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{StaticResource BrushTextPrimary}"
+                                       VerticalAlignment="Center" DockPanel.Dock="Left" />
+                            <Border Style="{StaticResource StatusPill}" Padding="10,3.5" DockPanel.Dock="Right">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource IconCheckCircle}"
+                                          Stroke="{StaticResource BrushTextSecondary}"
+                                          StrokeThickness="1.4" Width="12" Height="12" Stretch="Uniform"
+                                          Margin="0,0,5,0" />
+                                    <TextBlock Text="{Binding PairingStatusText}" FontSize="11.5"
+                                               Foreground="{StaticResource BrushTextSecondary}" />
+                                </StackPanel>
+                            </Border>
+                        </DockPanel>
+
+                        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,20">
+                            <Border Width="48" Height="48" CornerRadius="11"
+                                    Background="#18FFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1"
+                                    Margin="0,0,14,0">
+                                <Path Data="{StaticResource IconPhone}"
+                                      Stroke="{StaticResource BrushTextPrimary}"
+                                      StrokeThickness="1.5" Width="22" Height="22" Stretch="Uniform"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding DeviceName}" FontSize="19" FontWeight="SemiBold"
+                                           Foreground="{StaticResource BrushTextPrimary}" />
+                                <TextBlock Text="{Binding ConnectionTypeText}" FontSize="12.5"
+                                           Foreground="{StaticResource BrushTextMuted}" Margin="0,2,0,0" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <TextBlock Grid.Row="2" Text="{Binding StatusMessage}"
+                                   FontSize="12.5" Foreground="{StaticResource BrushTextSecondary}"
+                                   TextTrimming="CharacterEllipsis" Margin="0,0,0,14" />
+
+                        <StackPanel Grid.Row="3" Orientation="Horizontal">
+                            <Button Style="{StaticResource BtnSecondary}" Content="Discover"
+                                    Command="{Binding DiscoverDevicesCommand}" Margin="0,0,8,0" />
+                            <Button Content="Start Receiver"
+                                    Command="{Binding ConnectCommand}" Margin="0,0,8,0">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource BtnPrimary}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsConnectedOrListening}" Value="True">
+                                                <Setter Property="Background" Value="#14FFFFFF" />
+                                                <Setter Property="Foreground" Value="{StaticResource BrushTextPrimary}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                            <Button Style="{StaticResource BtnDanger}" Content="Disconnect"
+                                    Command="{Binding DisconnectCommand}"
+                                    IsEnabled="{Binding IsConnectedOrListening}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- RIGHT: Mirror window Card -->
+                <Border Grid.Column="2" Style="{StaticResource CardBorder}" Padding="20">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <DockPanel Grid.Row="0" Margin="0,0,0,18" LastChildFill="False">
+                            <TextBlock Text="Mirror window" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{StaticResource BrushTextPrimary}"
+                                       VerticalAlignment="Center" DockPanel.Dock="Left" />
+                            <Border Style="{StaticResource StatusPill}" Padding="10,3.5" DockPanel.Dock="Right">
+                                <TextBlock Text="{Binding MirrorWindowStateText}" FontSize="11.5"
+                                           Foreground="{StaticResource BrushTextSecondary}" />
+                            </Border>
+                        </DockPanel>
+
+                        <!-- PHONE -> THIS PC subtle glass diagram -->
+                        <Border Grid.Row="1"
+                                Background="#0AFFFFFF"
+                                BorderBrush="#18FFFFFF"
+                                BorderThickness="1"
+                                CornerRadius="10"
+                                Padding="20,26"
+                                Margin="0,0,0,18">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Path Data="{StaticResource IconPhone}" Stroke="{StaticResource BrushTextPrimary}"
+                                          StrokeThickness="1.5" Width="20" Height="20" Stretch="Uniform"
+                                          HorizontalAlignment="Center" />
+                                    <TextBlock Text="PHONE" FontSize="10.5" FontWeight="Medium"
+                                               Foreground="{StaticResource BrushTextMuted}"
+                                               HorizontalAlignment="Center" Margin="0,8,0,0" />
+                                </StackPanel>
+
+                                <Path Data="{StaticResource IconArrowRight}" Stroke="{StaticResource BrushTextMuted}"
+                                      StrokeThickness="1.5" Width="18" Height="14" Stretch="Uniform"
+                                      Margin="24,0,24,14" VerticalAlignment="Center" />
+
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Path Data="{StaticResource IconDisplay}" Stroke="{StaticResource BrushTextPrimary}"
+                                          StrokeThickness="1.5" Width="22" Height="20" Stretch="Uniform"
+                                          HorizontalAlignment="Center" />
+                                    <TextBlock Text="THIS PC" FontSize="10.5" FontWeight="Medium"
+                                               Foreground="{StaticResource BrushTextMuted}"
+                                               HorizontalAlignment="Center" Margin="0,8,0,0" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <DockPanel Grid.Row="2" LastChildFill="False">
+                            <TextBlock DockPanel.Dock="Left" Text="{Binding MirrorStatusNote}"
+                                       FontSize="12.5" Foreground="{StaticResource BrushTextMuted}"
+                                       VerticalAlignment="Center" />
+                            <Button DockPanel.Dock="Right"
+                                    Command="{Binding OpenMirrorWindowCommand}"
+                                    IsEnabled="{Binding IsConnected}">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource BtnPrimary}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsConnected}" Value="False">
+                                                <Setter Property="Background" Value="#14FFFFFF" />
+                                                <Setter Property="Foreground" Value="{StaticResource BrushTextMuted}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource IconArrowUpRight}"
+                                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                          StrokeThickness="1.6" Width="11" Height="11" Stretch="Uniform"
+                                          Margin="0,0,7,0" />
+                                    <TextBlock Text="Open Mirror Window" />
+                                </StackPanel>
+                            </Button>
+                        </DockPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Live stats Section -->
+            <DockPanel Margin="0,0,0,12" LastChildFill="False">
+                <TextBlock DockPanel.Dock="Left" Text="Live stats" FontSize="14" FontWeight="SemiBold"
+                           Foreground="{StaticResource BrushTextPrimary}" />
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Path Data="{StaticResource IconPerformance}" Stroke="{StaticResource BrushTextMuted}"
+                          StrokeThickness="1.4" Width="14" Height="12" Stretch="Uniform" Margin="0,0,6,0" />
+                    <TextBlock Text="{Binding StreamHeaderLabel}" FontSize="12"
+                               Foreground="{StaticResource BrushTextMuted}" />
+                </StackPanel>
+            </DockPanel>
+
+            <UniformGrid Columns="4" Margin="0,0,0,18">
+                <Border Style="{StaticResource MetricCard}" Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="FPS" FontSize="11.5" Foreground="{StaticResource BrushTextMuted}" />
+                        <TextBlock Text="{Binding FpsText}" FontSize="22" FontWeight="SemiBold"
+                                   Foreground="{StaticResource BrushTextPrimary}" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource MetricCard}" Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="Resolution" FontSize="11.5" Foreground="{StaticResource BrushTextMuted}" />
+                        <TextBlock Text="{Binding ResolutionText}" FontSize="21" FontWeight="SemiBold"
+                                   Foreground="{StaticResource BrushTextPrimary}" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource MetricCard}" Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="Bitrate" FontSize="11.5" Foreground="{StaticResource BrushTextMuted}" />
+                        <TextBlock Text="{Binding BitrateText}" FontSize="22" FontWeight="SemiBold"
+                                   Foreground="{StaticResource BrushTextPrimary}" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource MetricCard}">
+                    <StackPanel>
+                        <TextBlock Text="Latency" FontSize="11.5" Foreground="{StaticResource BrushTextMuted}" />
+                        <TextBlock Text="{Binding LatencyText}" FontSize="22" FontWeight="SemiBold"
+                                   Foreground="{StaticResource BrushTextPrimary}" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Connection Details & Dynamic Setup Steps Card -->
+            <Border Style="{StaticResource CardBorder}" Padding="18,14">
+                <StackPanel>
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Path Data="{StaticResource IconGlobe}" Stroke="{StaticResource BrushTextSecondary}"
+                                  StrokeThickness="1.4" Width="16" Height="16" Stretch="Uniform"
+                                  Margin="0,0,12,0" />
+                            <StackPanel>
+                                <TextBlock Text="Enter on your phone app" FontSize="13.5" FontWeight="SemiBold"
+                                           Foreground="{StaticResource BrushTextPrimary}" />
+                                <TextBlock Text="Use your PC address and port to connect." FontSize="12"
+                                           Foreground="{StaticResource BrushTextMuted}" Margin="0,1,0,0" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding NoMatchingIpMessage}"
+                                       FontSize="11.5"
+                                       Foreground="{StaticResource BrushWarning}"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,8,0"
+                                       Visibility="{Binding HasNoMatchingIpChips, Converter={StaticResource BoolToVis}}" />
+
+                            <ItemsControl ItemsSource="{Binding LocalIpChips}" VerticalAlignment="Center">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Style="{StaticResource BtnSecondary}"
+                                                Padding="10,5" FontSize="11.5" Margin="8,0,0,0"
+                                                ToolTip="Click to copy address"
+                                                Command="{Binding DataContext.CopyIpAddressCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding Address}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding InterfaceName}" Foreground="{StaticResource BrushTextMuted}" Margin="0,0,7,0" />
+                                                <TextBlock Text="{Binding Address}" FontFamily="{StaticResource FontMono}" Foreground="{StaticResource BrushTextPrimary}" Margin="0,0,7,0" />
+                                                <Path Data="{StaticResource IconCopy}" Stroke="{StaticResource BrushTextMuted}"
+                                                      StrokeThickness="1.4" Width="11" Height="11" Stretch="Uniform" />
+                                            </StackPanel>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <!-- Port Chip -->
+                            <Button Style="{StaticResource BtnSecondary}"
+                                    Padding="10,5" FontSize="11.5" Margin="8,0,0,0"
+                                    ToolTip="Click to copy port"
+                                    Command="{Binding CopyIpAddressCommand}"
+                                    CommandParameter="{Binding ConnectionPort}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Port" Foreground="{StaticResource BrushTextMuted}" Margin="0,0,7,0" />
+                                    <TextBlock Text="{Binding ConnectionPort}" FontFamily="{StaticResource FontMono}" Foreground="{StaticResource BrushTextPrimary}" Margin="0,0,7,0" />
+                                    <Path Data="{StaticResource IconCopy}" Stroke="{StaticResource BrushTextMuted}"
+                                          StrokeThickness="1.4" Width="11" Height="11" Stretch="Uniform" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <Border Style="{StaticResource GlassDivider}" Margin="0,14,0,12" />
+
+                    <!-- Current Wi-Fi + Auto-Discovered Phones -->
+                    <StackPanel Margin="0,0,0,10">
+                        <DockPanel LastChildFill="False" Margin="0,0,0,8">
+                            <TextBlock DockPanel.Dock="Left" Text="{Binding ConnectionGuideTitle}" FontSize="12" FontWeight="SemiBold"
+                                       Foreground="{StaticResource BrushTextSecondary}" VerticalAlignment="Center" />
+                            <Border DockPanel.Dock="Right" Style="{StaticResource StatusPill}" Padding="9,2.5"
+                                    Visibility="{Binding IsWifiModeSelected, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="{Binding CurrentWifiName, StringFormat='Wi-Fi: {0}'}"
+                                           FontSize="11" Foreground="{StaticResource BrushTextSecondary}" />
+                            </Border>
+                        </DockPanel>
+
+                        <!-- Nearby discovered phones (appear automatically — zero IP typing!) -->
+                        <ItemsControl ItemsSource="{Binding DiscoveredDevices}"
+                                      Visibility="{Binding HasDiscoveredDevices, Converter={StaticResource BoolToVis}}"
+                                      Margin="0,0,0,8">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#14FFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1"
+                                            CornerRadius="9" Padding="12,8" Margin="0,0,0,6">
+                                        <DockPanel LastChildFill="False">
+                                            <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Path Data="{StaticResource IconPhone}" Stroke="{StaticResource BrushTextPrimary}"
+                                                      StrokeThickness="1.4" Width="15" Height="15" Stretch="Uniform" Margin="0,0,10,0" />
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource BrushTextPrimary}" />
+                                                    <TextBlock Text="{Binding IpAddress, StringFormat='Ready to connect · {0}'}" FontSize="11" Foreground="{StaticResource BrushTextMuted}" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                            <Button DockPanel.Dock="Right" Style="{StaticResource BtnPrimary}"
+                                                    Content="Send Request" Padding="12,5" FontSize="11.5"
+                                                    Command="{Binding DataContext.RequestDeviceConnectCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding}" />
+                                        </DockPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock Text="{Binding ConnectionGuideStep1}" FontSize="12" Foreground="{StaticResource BrushTextMuted}" Margin="0,1.5" />
+                        <TextBlock Text="{Binding ConnectionGuideStep2}" FontSize="12" Foreground="{StaticResource BrushTextMuted}" Margin="0,1.5" />
+                        <TextBlock Text="{Binding ConnectionGuideStep3}" FontSize="12" Foreground="{StaticResource BrushTextMuted}" Margin="0,1.5" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
