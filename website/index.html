@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeroCast — View-Only Phone Mirroring for Windows</title>
+  <meta name="description" content="Mirror your Android screen and live audio to Windows over Wired (USB) or Wireless (Wi-Fi). Zero IP typing. View-only by design." />
+  <link rel="icon" type="image/png" href="assets/zerocast-logo-white.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="assets/zerocast-logo-white.png" alt="ZeroCast logo" class="brand-logo" />
+        <span class="brand-name">ZeroCast</span>
+        <span class="brand-version">v1.0.0</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#download">Download</a>
+        <a href="#features">Features</a>
+        <a href="#setup">Setup</a>
+        <a href="https://github.com/tusharchalaliya-Marc/ZeroCast" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="status-pill">
+        <span class="dot"></span>
+        <span>View-only mirroring · Windows &amp; Android</span>
+      </div>
+
+      <h1>Your phone screen on Windows.<br />Clean. Fast. Zero control.</h1>
+      <p class="hero-sub">
+        Mirror your Android screen and live game audio over Wired (USB) or Wireless (Wi-Fi).
+        No USB debugging. No manual IP typing.
+      </p>
+
+      <div class="hero-actions">
+        <a href="https://github.com/tusharchalaliya-Marc/ZeroCast/releases/latest/download/ZeroCast-Windows.exe" download="ZeroCast-Windows.exe" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download for Windows
+        </a>
+        <a href="https://github.com/tusharchalaliya-Marc/ZeroCast/releases/latest/download/ZeroCast.apk" download="ZeroCast.apk" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+          Download for Android (.apk)
+        </a>
+      </div>
+    </section>
+
+    <!-- Download Cards -->
+    <section id="download" class="container section">
+      <div class="section-head">
+        <h2>Download ZeroCast</h2>
+        <p>Install both apps to start mirroring in seconds.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="glass-card download-card">
+          <div class="card-top">
+            <div>
+              <h3>ZeroCast Desktop</h3>
+              <span class="meta">Windows 10 / 11 · x64</span>
+            </div>
+            <span class="pill">v1.0.0</span>
+          </div>
+          <p class="card-desc">
+            Standalone capture-safe mirror window ready for OBS Window Capture, automatic portrait &amp; landscape rotation, and low-latency live audio.
+          </p>
+          <a href="https://github.com/tusharchalaliya-Marc/ZeroCast/releases/latest/download/ZeroCast-Windows.exe" download="ZeroCast-Windows.exe" class="btn btn-primary full-width">
+            Get Windows App (.exe)
+          </a>
+          <p class="card-note">From GitHub Releases · Requires FFmpeg for video decoding</p>
+        </div>
+
+        <div class="glass-card download-card">
+          <div class="card-top">
+            <div>
+              <h3>ZeroCast Android</h3>
+              <span class="meta">Android 10+ · APK</span>
+            </div>
+            <span class="pill">v1.0.0</span>
+          </div>
+          <p class="card-desc">
+            Automatically discovers your PC over Wired (USB Tethering) or the same Wi-Fi network. Always asks for your approval before sharing your screen.
+          </p>
+          <a href="https://github.com/tusharchalaliya-Marc/ZeroCast/releases/latest/download/ZeroCast.apk" download="ZeroCast.apk" class="btn btn-secondary full-width">
+            Get Android APK (.apk)
+          </a>
+          <p class="card-note">Allow "Install unknown apps" if prompted on Android</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="container section">
+      <div class="section-head">
+        <h2>Designed to stay out of your way</h2>
+        <p>Built for crisp viewing, simple setup, and privacy by default.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="glass-card feature-card">
+          <h3>Wired &amp; Wireless</h3>
+          <p>Use Wired (USB Tethering) with zero USB debugging, or connect over your home Wi-Fi with automatic device discovery.</p>
+        </div>
+        <div class="glass-card feature-card">
+          <h3>Smooth Video &amp; Audio</h3>
+          <p>Low-latency 60 fps mirroring with automatic portrait/landscape rotation and live stereo audio playback.</p>
+        </div>
+        <div class="glass-card feature-card">
+          <h3>View-Only Privacy</h3>
+          <p>ZeroCast never sends touch, mouse, or keyboard input to your phone. Every connection requires explicit approval.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Setup Steps -->
+    <section id="setup" class="container section">
+      <div class="section-head">
+        <h2>How it works</h2>
+        <p>Three quick steps from download to live mirroring.</p>
+      </div>
+
+      <div class="glass-card grouped-steps">
+        <div class="step-row">
+          <span class="step-num">1</span>
+          <div>
+            <h4>Install both apps</h4>
+            <p>Download ZeroCast Desktop on your Windows PC and ZeroCast APK on your Android phone.</p>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="step-row">
+          <span class="step-num">2</span>
+          <div>
+            <h4>Connect via USB or Wi-Fi</h4>
+            <p>Turn on USB Tethering for a wired link, or keep both devices on the same Wi-Fi network.</p>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="step-row">
+          <span class="step-num">3</span>
+          <div>
+            <h4>Approve and mirror</h4>
+            <p>Your device appears automatically. Accept the pairing request and your screen opens in its own window.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-left">
+      <img src="assets/zerocast-logo-white.png" alt="" class="footer-logo" />
+      <span>ZeroCast · v1.0.0 · View-only mirroring for Windows &amp; Android</span>
+    </div>
+    <a href="https://github.com/tusharchalaliya-Marc/ZeroCast" target="_blank" rel="noopener">Source on GitHub</a>
+  </footer>
+</body>
+</html>
